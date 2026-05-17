@@ -120,7 +120,9 @@ endfunction()
 
 function(sfizz_enable_release_asserts NAME)
     target_compile_definitions("${NAME}" PUBLIC "SFIZZ_ENABLE_RELEASE_ASSERT=1")
-    target_compile_definitions("${NAME}" PUBLIC "SFIZZ_ENABLE_RELEASE_DBG=1")
+    # [Incantus patch] SFIZZ_ENABLE_RELEASE_DBG=1 disabled: floods stderr with
+    # "Cannot set current thread scheduling parameters" on systems without rtprio.
+    # target_compile_definitions("${NAME}" PUBLIC "SFIZZ_ENABLE_RELEASE_DBG=1")
 endfunction()
 
 # If we build with Clang, optionally use libc++. Enabled by default on Apple OS.
